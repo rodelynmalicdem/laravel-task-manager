@@ -1,58 +1,20 @@
 # Laravel Task Manager
 
-## Project Overview
+## Setup Instructions
 
-Laravel Task Manager is a simple web-based task management system developed using the Laravel Framework. The system allows users to create, update, delete, and manage tasks efficiently using category relationships and dynamic task status management.
-
-The project demonstrates the implementation of CRUD operations, database relationships, validation, request queries, and conditional Blade rendering.
-
----
-
-## Features
-
-- Create Tasks
-- Edit Tasks
-- Delete Tasks
-- Task Categorization
-- Pending and Completed Task Sections
-- Toggle Task Status
-- Category Filtering
-- Due Date Validation
-- Overdue Task Highlighting
-- Responsive Bootstrap User Interface
-
----
-
-## Technologies Used
-
-- Laravel Framework
-- PHP
-- MySQL
-- Bootstrap 5
-- XAMPP
-- Visual Studio Code
-
----
-
-# Installation Guide
-
-## Step 1 — Clone the Repository
+### 1. Clone the Repository
 
 ```bash
 git clone <repository-link>
 ```
 
----
-
-## Step 2 — Open the Project Folder
+### 2. Open the Project Folder
 
 ```bash
 cd task-manager
 ```
 
----
-
-## Step 3 — Install Dependencies
+### 3. Install Dependencies
 
 Install all required Laravel dependencies using Composer:
 
@@ -60,9 +22,7 @@ Install all required Laravel dependencies using Composer:
 composer install
 ```
 
----
-
-## Step 4 — Create the Environment File
+### 4. Create the Environment File
 
 Copy the `.env.example` file and rename it to:
 
@@ -70,9 +30,7 @@ Copy the `.env.example` file and rename it to:
 .env
 ```
 
----
-
-## Step 5 — Configure the Environment
+### 5. Configure the Environment
 
 Open the `.env` file and update the database configuration:
 
@@ -85,63 +43,39 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
----
-
-## Step 6 — Generate the Application Key
+### 6. Generate the Application Key
 
 ```bash
 php artisan key:generate
 ```
 
----
-
-## Step 7 — Run Database Migrations
+### 7. Run Database Migrations
 
 ```bash
 php artisan migrate
 ```
 
-This command creates the required database tables including:
+### 8. Seed the Database
 
-- tasks
-- categories
-- users
-- cache
-- jobs
+Run the database seeder to insert the default categories:
 
----
-
-## Step 8 — Seed the Database
-
-After migrations, insert sample categories into the `categories` table using phpMyAdmin.
-
-Open:
-
-```text
-http://localhost/phpmyadmin
+```bash
+php artisan db:seed
 ```
 
-Open the `laravel` database and insert the following records into the `categories` table:
+The seeder will create the following categories:
 
-| id | name |
-|----|------|
-| 1 | Work |
-| 2 | Personal |
-| 3 | Study |
+* Work
+* Personal
+* Study
 
-These categories are used when creating tasks.
-
----
-
-## Step 9 — Run the Laravel Development Server
+### 9. Start the Development Server
 
 ```bash
 php artisan serve
 ```
 
----
-
-## Step 10 — Open the Application
+### 10. Access the Application
 
 Open your browser and visit:
 
@@ -151,100 +85,44 @@ http://127.0.0.1:8000
 
 ---
 
-# Database Summary
+## Database Summary
 
-The system uses a one-to-many relationship between the `categories` table and the `tasks` table.
+The application uses a one-to-many relationship between the `categories` table and the `tasks` table.
 
-## Relationship Explanation
+### Relationship
 
-- One category can contain many tasks.
-- Each task belongs to one category.
+* One category can have many tasks.
+* Each task belongs to one category.
 
-The `tasks` table contains the foreign key:
+The `tasks` table contains a foreign key named `category_id` that references the `id` column of the `categories` table.
 
-```text
-category_id
-```
+This relationship allows tasks to be organized, displayed, and filtered according to their assigned category.
 
-which references the:
+### Tables
 
-```text
-id
-```
+#### categories
 
-column from the `categories` table.
+| Column     |
+| ---------- |
+| id         |
+| name       |
+| created_at |
+| updated_at |
 
-This relationship allows tasks to be grouped and filtered by category within the system.
+#### tasks
 
----
+| Column      |
+| ----------- |
+| id          |
+| title       |
+| description |
+| status      |
+| due_date    |
+| category_id |
+| created_at  |
+| updated_at  |
 
-# System Features
-
-## Workspace
-
-The workspace displays tasks separated into:
-
-- Pending Tasks
-- Completed Tasks
-
-This improves task organization and usability.
-
----
-
-## Task Management
-
-Users can:
-
-- Create Tasks
-- Edit Tasks
-- Delete Tasks
-
-using Laravel CRUD operations.
-
----
-
-## Task Status Management
-
-Tasks can dynamically switch between:
-
-- Pending
-- Completed
-
-using the Complete and Undo buttons.
-
----
-
-## Conditional Blade Rendering
-
-The system uses Laravel Blade conditional rendering to:
-
-- Display different task statuses
-- Highlight overdue tasks
-- Strike through completed tasks
-- Dynamically change action buttons
-
----
-
-## Request Queries and Filtering
-
-The system includes category filtering functionality using Laravel request queries.
-
-Users can:
-
-- Filter tasks by category
-- Reset filters dynamically
-
----
-
-## Validation
-
-The system validates:
-
-- Required task titles
-- Valid categories
-- Future due dates only
-
-This prevents invalid task entries.
+The `category_id` field in the `tasks` table links each task to a specific category.
 
 ---
 
